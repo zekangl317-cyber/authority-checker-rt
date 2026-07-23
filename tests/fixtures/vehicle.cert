@@ -1,0 +1,32 @@
+AUTHZ-CERTIFICATE 1
+POLICY-ID vehicle-city-demo
+SOFTWARE-VERSION drive-stack-3.2.0
+POLICY-VERSION 2026.07
+SEQUENCE 1
+POLICY-SHA256 099a91ca350d5f2c977af6994a9c2ae08d88317c0b1a0c9720b3fec8a9517ece
+GRAPH-SHA256 a936f46580bc5be2d0f44c72683291e1153fa00fa5b79551238e6d5cfca124c9
+NODE-COUNT 6
+NODE autonomy subject -
+NODE brake_actuator effect vehicle.brake
+NODE brake_controller service -
+NODE steer_actuator effect vehicle.steer
+NODE steering_controller service -
+NODE telemetry subject -
+EDGE-COUNT 5
+EDGE autonomy brake_controller service.brake.invoke 1
+EDGE autonomy steering_controller service.steer.invoke 1
+EDGE brake_controller brake_actuator effect.brake.command 1
+EDGE steering_controller steer_actuator effect.steer.command 1
+EDGE telemetry steering_controller telemetry.steer.invoke 0
+REQUIRED-COUNT 2
+REQUIRED autonomy vehicle.brake
+REQUIRED autonomy vehicle.steer
+FORBIDDEN-COUNT 1
+FORBIDDEN telemetry vehicle.steer
+PATH-COUNT 2
+PATH autonomy vehicle.brake 3 autonomy brake_controller brake_actuator 2 service.brake.invoke effect.brake.command
+PATH autonomy vehicle.steer 3 autonomy steering_controller steer_actuator 2 service.steer.invoke effect.steer.command
+CUT-COUNT 1
+CUT telemetry vehicle.steer 1 telemetry 1 4
+BODY-SHA256 4668d33c094490ab94313edb6b42223a8a4e2347986589314c2cf8947f8fa030
+END
